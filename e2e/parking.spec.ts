@@ -22,12 +22,12 @@ test('timeout unlocks manual and automatic refresh; leaving cancels the request'
   await page.evaluate(()=>Object.assign((window as unknown as {parkingTest:object}).parkingTest,{mode:'hang'}));
   await page.getByRole('button',{name:'새로고침'}).click();
   await page.clock.fastForward(10001);
-  await expect(page.getByRole('status').filter({hasText:'마지막 성공'})).toBeVisible();
+  await expect(page.getByRole('status').filter({hasText:'마지막 값을 표시하는 중입니다'})).toBeVisible();
   await expect(page.getByRole('button',{name:'새로고침'})).toBeEnabled();
   await page.evaluate(()=>Object.assign((window as unknown as {parkingTest:object}).parkingTest,{mode:'ok',value:1300}));
   await page.clock.fastForward(60001);
   await expect(page.getByRole('meter')).toContainText('1,300');
-  await expect(page.getByRole('status').filter({hasText:'마지막 성공'})).toHaveCount(0);
+  await expect(page.getByRole('status').filter({hasText:'마지막 값을 표시하는 중입니다'})).toHaveCount(0);
   await page.evaluate(()=>Object.assign((window as unknown as {parkingTest:object}).parkingTest,{mode:'hang'}));
   await page.getByRole('button',{name:'새로고침'}).click();
   await page.getByRole('link',{name:'예측',exact:true}).click();
