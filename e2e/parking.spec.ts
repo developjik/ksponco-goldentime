@@ -31,5 +31,6 @@ test('timeout unlocks manual and automatic refresh; leaving cancels the request'
   await page.evaluate(()=>Object.assign((window as unknown as {parkingTest:object}).parkingTest,{mode:'hang'}));
   await page.getByRole('button',{name:'새로고침'}).click();
   await page.getByRole('link',{name:'예측',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'골든타임 예측·히트맵'})).toBeVisible();
   expect(await page.evaluate(()=> (window as unknown as {parkingTest:{signals:AbortSignal[]}}).parkingTest.signals.at(-1)!.aborted)).toBe(true);
 });
